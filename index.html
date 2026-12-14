@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Şiirlerim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stage"><div class="book" id="book"></div></div>
+  <nav class="ui" aria-label="Sayfa gezintisi">
+    <button id="prev" aria-label="Önceki sayfa" title="Önceki sayfa (Sol Ok)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      <span>Önceki</span>
+    </button>
+    <div class="ui-sep" aria-hidden="true"></div>
+    <button id="toc-btn" class="secondary" aria-label="İçindekiler" aria-expanded="false" aria-controls="toc-modal">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <span>İçindekiler</span>
+    </button>
+    <span class="hint" id="hint" aria-live="polite">Köşeden tutup çevir</span>
+    <button id="fs-btn" class="secondary icon-btn" aria-label="Tam ekran" title="Tam ekran">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+    </button>
+    <div class="ui-sep" aria-hidden="true"></div>
+    <button id="next" aria-label="Sonraki sayfa" title="Sonraki sayfa (Sağ Ok)">
+      <span>Sonraki</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </nav>
+
+  <div class="toc-modal" id="toc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="toc-title">
+    <div class="toc-backdrop" id="toc-backdrop"></div>
+    <div class="toc-panel">
+      <div class="toc-header">
+        <div>
+          <h2 id="toc-title">İçindekiler</h2>
+          <p class="toc-sub" id="toc-count"></p>
+        </div>
+        <button id="toc-close" class="toc-close" aria-label="Kapat">✕</button>
+      </div>
+      <div class="toc-search-wrap">
+        <input id="toc-search" type="search" placeholder="Şiir veya numara ara…" autocomplete="off" aria-label="Şiir ara">
+      </div>
+      <ul class="toc-list" id="toc-list"></ul>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+  <script src="script.js" charset="utf-8"></script>
+</body>
+</html>
